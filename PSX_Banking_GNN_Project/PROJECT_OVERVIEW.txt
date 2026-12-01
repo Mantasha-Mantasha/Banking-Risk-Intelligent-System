@@ -1,0 +1,33 @@
+PSX BANKING SECTOR RISK INTELLIGENCE
+===================================
+
+Objective:
+Apply a PyTorch Graph Convolutional Network (GCN) to PSX banking-sector data
+to estimate next-21-trading-session annualized volatility, then use Monte Carlo
+simulation to study portfolio downside risk.
+
+Companies:
+ABL, AKBL, BAFL, BAHL, BOP, HBL, MCB, MEBL, NBP, UBL.
+
+Data:
+Daily Date, Symbol, Open, High, Low, Close_Adjusted, Volume.
+Bundled period: 2025-10-01 through 2026-10-30.
+
+GNN:
+Nodes are banks. Edges are correlation-weighted links estimated from daily
+log returns. Node features are daily return, 5-session volatility,
+21-session volatility and log-volume change. The model is a two-layer GCN
+implemented with PyTorch.
+
+Forecast:
+Annualized realized volatility over the next 21 trading-session returns.
+
+Simulation:
+Correlated Monte Carlo scenarios using GCN volatility forecasts and historical
+return correlations. Outputs include Value at Risk (VaR) and Conditional VaR.
+
+Run:
+pip install -r requirements.txt
+streamlit run app.py
+
+Main deployment file: app.py
